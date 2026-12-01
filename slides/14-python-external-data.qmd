@@ -1,0 +1,967 @@
+---
+title: "Working with External Data"
+subtitle: "Same thinking, new syntax"
+author: "Dr. Katie Fitzgerald, with Claude :)"
+format:
+  revealjs:
+    css: [stat7500-slides.css, python-extra.css]
+    width: 1280
+    height: 720
+    margin: 0.03
+    code-overflow: scroll
+    slide-number: true
+    scrollable: true
+    code-line-numbers: false
+    highlight-style: github
+jupyter: python3
+execute:
+  echo: true
+  warning: false
+---
+
+```{python}
+#| include: false
+# Setup used throughout the deck
+import io
+import json
+import os
+import time
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import requests
+
+# Network chunks below are marked `error: true`, so a flaky connection at
+# render time shows an error on that slide instead of stopping the render.
+FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
+GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
+```
+
+
+## Warm-up: where did your data come from?
+
+::: question
+Think about the last dataset you used, in this class, at work, or anywhere.
+
+- **Who** collected it, and **why**?
+- **How** did it get to you? A file someone emailed, a download button, a package, a database?
+- What would you need to know to **trust** it?
+:::
+
+. . .
+
+Every dataset this semester arrived as a tidy file in `data/`. Tonight: data that lives somewhere else.
+
+## Tonight
+
+::: columns
+::: {.column width="50%"}
+**R ideas, in Python**
+
+- Importing: `read_csv()`, `read_excel()`
+- Cleaning text: `str_remove()`
+- Joins: `left_join()`, `anti_join()`
+- Saving: `write_csv()`
+:::
+::: {.column width="50%"}
+**New in Python**
+
+- `requests` and JSON
+- `pd.read_html()` for web tables
+- `.replace()` with a dictionary
+- `merge(..., indicator=True)`
+- A taste of SQL with DuckDB
+:::
+:::
+
+**Open now:**
+
+- `week_14_practice.qmd`
+- In your `STAT_7500/data` folder: `penguins.csv`, `hotels.csv`, `Phillies_2025.xlsx`
+
+::: notes
+Block A = APIs and JSON, then Try it. Block B = Excel, a SQL taste, web tables, cleaning, name matching, provenance. Your turn = scrape, clean, and match a second Olympics table.
+:::
+
+## What the Data Challenge needs
+
+| Challenge step | Tonight's tool |
+|---|---|
+| Read the happiness workbook | `pd.read_excel()` |
+| Get a second table | `pd.read_csv()` |
+| Get a second table | `pd.read_html()` |
+| Get a second table | `requests` + `resp.json()` |
+| Get a second table | `pd.DataFrame()` (typed by hand) |
+| Clean it | `.str.replace()` |
+| Clean it | `.query()` |
+| Match country names | `.replace()` with a dictionary |
+| Check the join | `merge(..., indicator=True)` |
+| Check the join | `merge(..., validate=...)` |
+| Save and cite it | `.to_csv()` and a provenance note |
+
+::: tip
+Tonight's example is **Olympic medal tables**, not the table you'll pick. The steps are the same.
+:::
+
+## This week's packages
+
+::: your-turn
+If you haven't already, run this in the Positron **Python console** (not your `.qmd`), then restart the session (↻):
+
+```python
+%pip install requests openpyxl lxml duckdb
+```
+:::
+
+| Package | What it does | R cousin |
+|---|---|---|
+| `requests` | Talks to websites and APIs | `httr2` |
+| `openpyxl` | Lets pandas read `.xlsx` files | `readxl` |
+| `lxml` | Lets pandas read HTML tables | `rvest` |
+| `duckdb` | A small SQL database that runs inside Python | `duckdb` / `DBI` |
+
+# Multiple ways data arrives {.section-divider .middle}
+
+## Same jobs, different syntax
+
+| Data lives in... | R | Python |
+|---|---|---|
+| A file on a website | `read_csv(url)` | `pd.read_csv(url)` |
+| An Excel workbook | `read_excel(path, sheet = s)` | `pd.read_excel(path, sheet_name=s)` |
+| An API (JSON) | `httr2::request()` + `jsonlite::fromJSON()` | `requests.get(url, params=...)` + `resp.json()` |
+| A table on a web page | `rvest::html_table()` | `pd.read_html()` |
+| A database | `DBI::dbGetQuery()` | `duckdb.sql(...).df()` |
+| A secret API key | `Sys.getenv("KEY")` | `os.environ["KEY"]` |
+
+. . .
+
+And the Week 2 habit doesn't change: **always inspect a dataset right after you import it.**
+
+# CSV files from a URL {.section-divider .middle}
+
+## `pd.read_csv()` takes a URL, too
+
+```{python}
+#| error: true
+url = ("https://raw.githubusercontent.com/allisonhorst/"
+       "palmerpenguins/main/inst/extdata/penguins.csv")
+penguins_web = pd.read_csv(url)
+penguins_web.shape
+```
+
+. . .
+
+Same function as Week 11. Instead of a path like `"data/penguins.csv"`, you give it a web address.
+
+(Wrapping a long string in parentheses lets you split it across lines. Python glues the pieces together.)
+
+. . .
+
+**On a Mac & see `SSL: CERTIFICATE_VERIFY_FAILED` error?** You skipped the certificates step in the setup guide. Finder → Applications → Python 3.14 → double-click `Install Certificates.command`, then restart (↻).
+
+::: notes
+First time all unit students read from a URL, so Mac users with a python.org install who skipped Install Certificates.command will hit a URLError here. requests (Open-Meteo, Wikipedia later today) bundles its own certificates and won't fail; pd.read_csv(url) uses Python's built-in urllib and does. Fix takes ~30 sec; have them do it now so nothing else today breaks. Windows and Colab are unaffected.
+:::
+
+## ⏸ Pause & predict: is it the same data?
+
+::: pause
+`penguins_web` came from GitHub. `penguins` came from our `data/` folder (exported from R). Will they match exactly?
+:::
+
+. . .
+
+```{python}
+#| error: true
+penguins = pd.read_csv("data/penguins.csv")
+print(penguins.shape, penguins_web.shape)
+penguins.equals(penguins_web)
+```
+
+. . .
+
+Today they do. But a URL points to whatever is there **when you run the code**. Files on the web get updated, moved, or deleted.
+
+::: tip
+Reading from a URL is great for reproducibility only if the source is stable. For your own projects: download once, save a copy in `data/`, and write down the URL and the date. (More on that at the end.)
+:::
+
+# JSON {.section-divider .middle}
+
+## Remember this from Week 10?
+
+```{python}
+forecast = {
+    "city": "Philadelphia",
+    "days": [
+        {"day": 1, "high": 55},
+        {"day": 2, "high": 58},
+    ],
+}
+forecast["days"][1]["high"]
+```
+
+**`{ }` = dict** (look up by name), **`[ ]` = list** (look up by position). Read the brackets left to right, one layer at a time.
+
+. . .
+
+Tonight that structure comes from a real website.
+
+## JSON is (almost) Python
+
+**JSON** (JavaScript Object Notation) is the most common format for data sent over the web. It's plain text that looks almost exactly like Python dicts and lists.
+
+| JSON | Python | R (`jsonlite`) |
+|---|---|---|
+| `{"a": 1}` (object) | dict | named list |
+| `[1, 2, 3]` (array) | list | vector or list |
+| `"text"` | `str` | character |
+| `true` / `false` | `True` / `False` | `TRUE` / `FALSE` |
+| `null` | `None` | `NULL` / `NA` |
+
+```{python}
+text = '{"city": "Villanova", "temps": [48, 51], "snow": null}'
+json.loads(text)          # "load string": JSON text -> Python dict
+```
+
+## ⏸ Pause & predict: turning JSON into a DataFrame
+
+::: pause
+What does each line return?
+:::
+
+```{python}
+#| eval: false
+pd.DataFrame(forecast["days"])
+pd.DataFrame(forecast)
+```
+
+. . .
+
+```{python}
+pd.DataFrame(forecast["days"])
+```
+
+```{python}
+pd.DataFrame(forecast)
+```
+
+A **list of dicts** (one dict per row) is exactly what `pd.DataFrame()` wants. The whole `forecast` dict *runs*, but gives a table with dicts stuffed inside cells. No error, wrong shape.
+
+## `pd.json_normalize()`: flatten nested JSON
+
+When the rows are buried inside the JSON, tell pandas where they are:
+
+```{python}
+pd.json_normalize(forecast, record_path="days", meta="city")
+```
+
+- `record_path="days"`: the list that holds one record per row
+- `meta="city"`: values from higher up to copy onto every row
+
+R analog: `tidyr::unnest()` / `unnest_wider()`.
+
+::: tip
+**Look before you flatten.** Print the JSON, find the list that has one item per row, then build the DataFrame from *that*.
+:::
+
+# APIs with `requests` {.section-divider .middle}
+
+## Anatomy of a request
+
+An **API** is a door into someone else's data, built for code (Open-Meteo: free, no key).
+
+You send a **request** (your question) and get a **response** (their answer), usually JSON.
+
+```text
+https://api.open-meteo.com/v1/forecast?latitude=40.04&longitude=-75.34&daily=temperature_2m_max
+└────────────── base URL ────────────┘ └──────────────── parameters ─────────────────────────┘
+```
+
+. . .
+
+- **Base URL**: the address you send your question to
+- **Parameters**: the details of your question (where, which variables, which units)
+
+. . .
+
+You can paste that into a browser and see the JSON! In Python, let `requests` build the `?...&...` part from a dict:
+
+```{python}
+#| eval: false
+params = {"latitude": 40.04, "longitude": -75.34,
+          "daily": "temperature_2m_max"}
+resp = requests.get("https://api.open-meteo.com/v1/forecast",
+                    params=params, timeout=10)
+```
+
+- `params=`: a **dict** holding the details of your question (Week 10 dicts, again)
+- `timeout=10`: give up after 10 seconds instead of hanging forever
+
+## Where do the parameter names come from?
+
+Every API has a **documentation page**: the instruction manual for what you can ask for.
+
+Open-Meteo's is at `open-meteo.com/en/docs`.
+
+1. Pick a place and tick the variables you want
+2. Copy the API URL it builds for you
+3. Paste it into a browser tab to see the raw JSON
+4. Scroll down: every parameter and its allowed values are listed
+
+. . .
+
+::: tip
+Our `params` dict is that URL's `?...&...` part, written as a dict. The archive and geocoding APIs each have their own documentation page.
+:::
+
+## Demo 1: the Villanova forecast
+
+::: demo
+**Demo 1** in Positron
+:::
+
+```{python}
+#| error: true
+FORECAST_URL = "https://api.open-meteo.com/v1/forecast"   # the base URL: where to ask
+params = {
+    "latitude": 40.04,
+    "longitude": -75.34,
+    "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum",
+    "temperature_unit": "fahrenheit",
+    "precipitation_unit": "inch",
+    "timezone": "America/New_York",   # no forecast_days set, so the default: 7 days
+}
+resp = requests.get(FORECAST_URL, params=params, timeout=10)
+resp.status_code
+```
+
+## What did we get back?
+
+`resp` is the server's reply, like a package. Printing it only shows the label.
+
+The contents are inside, and you open each piece with a dot:
+
+```{python}
+#| error: true
+print(resp)                # just the label: <Response [200]>
+print(resp.status_code)    # inside: the status stamp (200 = OK)
+print(resp.url)            # inside: the full address requests built from params
+print(resp.text[:150])     # inside: the body, just text shaped like a dict
+```
+
+. . .
+
+`resp.json()` turns that text into a real Python dict (R: `jsonlite::fromJSON()`).
+
+Peel it open one layer at a time:
+
+```{python}
+#| error: true
+data = resp.json()              # JSON text -> Python dict
+print(type(data))
+print(data.keys())              # what's on the top shelf?
+print(data["daily_units"])      # a small dict: the units we asked for
+print(data["daily"].keys())     # a dict inside the dict: one name per variable
+print(data["daily"]["time"][:3])
+
+for name, values in data["daily"].items():
+    print(name, len(values))     # how long is each list?
+```
+
+## How do you know what to extract?
+
+1. Check the API's documentation page, or paste the request URL into a browser to see the raw JSON
+2. Peel one layer at a time: `type()`, then `.keys()`, then index in
+3. Look for **lists of equal length** (check with `len()`): each list is a column, each position is a row
+
+. . .
+
+| What you find | What to do |
+|---|---|
+| A dict of equal-length lists | `pd.DataFrame(data["daily"])` |
+| A list of dicts | `pd.DataFrame(list_of_dicts)` |
+| Dicts nested inside each row | `pd.json_normalize()` |
+
+::: tip
+Here, `data["daily"]` was the one with a list for each variable we asked for, so that's what we turn into a DataFrame. Everything else stays behind.
+:::
+
+## From JSON to a tidy DataFrame
+
+`data["daily"]` is a **dict of equal-length lists**, like Week 10's `scores`.
+
+```{python}
+#| error: true
+vu_forecast = (
+    pd.DataFrame(data["daily"])
+    .rename(columns={"temperature_2m_max": "high_f",
+                     "temperature_2m_min": "low_f",
+                     "precipitation_sum": "precip_in"})
+    .assign(date=lambda d: pd.to_datetime(d["time"]))
+    .drop(columns="time")
+)
+vu_forecast
+```
+
+. . .
+
+`pd.to_datetime()` is Python's `ymd()`. JSON has no date type, so dates always arrive as text. (Week 8: match the parser to the format and check nothing became missing.)
+
+## Demo 2: a function that checks its work
+
+::: demo
+**Demo 2** in Positron
+:::
+
+A request with a mistake still "works" in Python: the server answers 400 and your code carries on.
+
+`resp.raise_for_status()` is a line **you add**. It does nothing if the request worked, and raises an error if it failed.
+
+```{python}
+def get_forecast(lat, lon, days=7):
+    """Daily highs/lows (°F) from Open-Meteo for one location."""
+    params = {"latitude": lat, "longitude": lon,
+              "daily": "temperature_2m_max,temperature_2m_min",
+              "temperature_unit": "fahrenheit",
+              "timezone": "auto", "forecast_days": days}
+    resp = requests.get(FORECAST_URL, params=params, timeout=10)
+    resp.raise_for_status()                       # you add this: errors if it failed
+    return (
+        pd.DataFrame(resp.json()["daily"])
+        .assign(date=lambda d: pd.to_datetime(d["time"]))
+        .drop(columns="time")
+    )
+```
+
+```{python}
+#| error: true
+get_forecast(25.76, -80.19, days=3)              # Miami (coordinates: right-click in Google Maps)
+```
+
+## Save a DataFrame as a CSV
+
+```{python}
+#| eval: false
+vu_forecast.to_csv("data/vu_forecast.csv", index=False)       # R: write_csv()
+```
+
+- `to_csv()` writes the DataFrame to a file. The first argument is where to save it
+- `index=False`: don't write pandas' row numbers as an extra column
+- Check your `data/` folder: the new file is there
+
+. . .
+
+Read it back later with `read_csv()`:
+
+```{python}
+#| eval: false
+vu_forecast = pd.read_csv("data/vu_forecast.csv", parse_dates=["date"])
+```
+
+A CSV is just text, so dates come back as text unless you add `parse_dates=`.
+
+::: tip
+Want types kept? Parquet files (`to_parquet()`, `read_parquet()`) remember dates, like `.rds`. Needs `pyarrow`. CSV is fine for the Challenge.
+:::
+
+## Be polite: cache it
+
+APIs are shared, so free ones have **rate limits**: a cap on how many requests you can make.
+
+Open-Meteo allows about 10,000 a day.
+
+- Set `timeout=`, and pause between calls in a loop: `time.sleep(1)`
+- **Cache**: download once, save the file, then read the saved file
+
+```{python}
+#| eval: false
+cache = "data/vu_forecast.csv"
+
+if os.path.exists(cache):                 # is the file already there?
+    vu_forecast = pd.read_csv(cache, parse_dates=["date"])
+else:                                     # first run: download and save
+    vu_forecast = get_forecast(40.04, -75.34)
+    vu_forecast.to_csv(cache, index=False)
+```
+
+Your `.qmd` re-runs every time you render. Without a cache, every render is another set of API calls, and your results change whenever the data does.
+
+## When you use an API on your own
+
+- Read the API's documentation page first: its parameters, limits, and whether it needs a key
+- Check the status code: 200 means OK, 400 means your request was wrong, 429 means slow down
+- A **key** is a password for your requests. Never type it into your file
+- Store it on your computer as an environment variable, and read it from there
+
+More places to learn: see the last slide.
+
+## Try it: change the request
+
+::: your-turn
+**Try it** in the practice file.
+:::
+
+# Excel workbooks {.section-divider .middle}
+
+## Remember the baseball roster? (Week 8)
+
+One workbook, four sheets: Pitchers, Catchers, Outfielders, Infielders. In R we read each sheet separately, then stacked them:
+
+```r
+pitchers <- read_excel(path, sheet = "Pitchers")     # ...and three more
+bind_rows(Pitchers = pitchers, Catchers = catchers, ..., .id = "position")
+```
+
+. . .
+
+In Python, `sheet_name=None` reads **every** sheet in one call:
+
+```{python}
+#| error: true
+rosters = pd.read_excel("data/Phillies_2025.xlsx", sheet_name=None)
+type(rosters), list(rosters)
+```
+
+A **dict** of DataFrames: keys are sheet names, values are the sheets.
+
+## Demo 3: stack the sheets
+
+::: demo
+**Demo 3** in Positron
+:::
+
+```{python}
+#| error: true
+rosters = pd.read_excel("data/Phillies_2025.xlsx", sheet_name=None)
+```
+
+```{python}
+#| error: true
+roster = pd.concat(
+    [df.assign(position=sheet) for sheet, df in rosters.items()],
+    ignore_index=True,
+)
+for sheet, df in rosters.items():
+    print(sheet, len(df))              # rows in
+print("stacked:", len(roster))       # rows out
+roster.head()
+```
+
+. . .
+
+- `.items()` hands us each sheet name and its DataFrame (Week 10!)
+- `.assign(position=sheet)` labels every row with where it came from, like `.id =`
+- `pd.concat([...])` stacks a **list** of DataFrames: `bind_rows()`
+- `ignore_index=True` renumbers the rows 0, 1, 2, ...
+
+::: tip
+**Data Challenge:** the happiness workbook has one sheet, so `pd.read_excel("data/World Happiness 2023.xlsx")` gives you one DataFrame.
+:::
+
+# SQL with DuckDB {.section-divider .middle}
+
+## Data in a database
+
+Large organizations keep data in **databases**, and you ask for it in **SQL**. You already know the ideas:
+
+| dplyr | pandas | SQL |
+|---|---|---|
+| `select(a, b)` | `df[["a", "b"]]` | `SELECT a, b` |
+| `filter(x > 5)` | `.query("x > 5")` | `WHERE x > 5` |
+| `group_by(g) |> summarize(m = mean(x))` | `.groupby("g").agg(m=("x", "mean"))` | `SELECT g, AVG(x) AS m ... GROUP BY g` |
+| `arrange(desc(m))` | `.sort_values("m", ascending=False)` | `ORDER BY m DESC` |
+| `left_join(y, by = "id")` | `.merge(y, on="id", how="left")` | `LEFT JOIN y USING (id)` |
+
+**DuckDB** is a small database that runs inside Python (or R), with no server to set up.
+
+Tonight is just a taste: one query. The last slides say where to learn more.
+
+## Demo 4: SQL on a CSV file
+
+::: demo
+**Demo 4** in Positron
+:::
+
+```{python}
+#| error: true
+import duckdb
+
+duckdb.sql("""
+    SELECT hotel, AVG(adr) AS mean_adr, COUNT(*) AS n
+    FROM 'data/hotels.csv'
+    GROUP BY hotel
+    ORDER BY mean_adr DESC
+""").df()
+```
+
+- The triple-quoted string `"""..."""` is just text that spans lines
+- `FROM 'data/hotels.csv'` queries the file directly, without loading it into pandas first
+- `.df()` turns the result into a pandas DataFrame
+
+# Tables on web pages {.section-divider .middle}
+
+## ⏸ Pause & predict: `pd.read_html()`
+
+::: pause
+`pd.read_html()` reads the HTML tables on a web page. What kind of object do you think it returns?
+:::
+
+. . .
+
+```{python}
+#| error: true
+url = "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table"
+headers = {"User-Agent": "STAT7500-class-demo/1.0 (Villanova University course)"}
+page = requests.get(url, headers=headers, timeout=10)
+page.raise_for_status()
+tables = pd.read_html(io.StringIO(page.text), match="Gold")
+type(tables), len(tables)
+```
+
+A **list** of DataFrames, one per matching table.
+
+`match="Gold"` means: only keep tables that contain the word "Gold". The medal table has a Gold column.
+
+There is more than one, so check `len()` and look at each to find the medal table.
+
+## Look at the top and the bottom
+
+```{python}
+#| error: true
+raw = tables[1]                # the medal table is the second one
+raw.head(3)
+```
+
+```{python}
+#| error: true
+raw.tail(3)
+```
+
+- Symbols like `*` and `‡` are stuck to some country names
+- The last row is a **Totals** row
+- Some rows aren't countries (like the Refugee Olympic Team)
+- Web tables are made for **reading**, not analysis: expect a Week 7 cleaning job
+- Why `requests` + a `User-Agent`?
+    - Wikipedia asks bots to identify themselves, and may refuse requests that don't
+
+## The same scrape in R: `rvest`
+
+::: columns
+::: {.column width="50%"}
+**Python**
+
+```{python}
+#| eval: false
+tables = pd.read_html(
+    io.StringIO(page.text),
+    match="Gold")
+
+raw = tables[1]
+```
+:::
+::: {.column width="50%"}
+**R**
+
+```r
+library(rvest)
+
+tables <- read_html(url) |>
+    html_elements("table") |>
+    html_table()
+
+raw <- tables |> pluck(3)
+```
+:::
+:::
+
+- Both give you a **list** of tables: DataFrames in Python, tibbles in R
+- `html_elements("table")` finds every table, and `html_table()` converts each one
+- R has no `match=`, so `tables` holds **every** table on the page
+- Check `length(tables)` and look at each to find yours
+- Pick it with `pluck(3)` (or `tables[[3]]`): in R it's the third table, in Python `tables[1]`
+
+::: tip
+**Data Challenge:** you may fetch and tidy your scraped second table in R if you prefer. Save it to `data/`, submit your R script, and do the join in Python.
+:::
+
+## Clean the names: one regex
+
+Same job as `str_remove()` in Week 8. Test the pattern on a few names first:
+
+```{python}
+pattern = r"[*‡†]|\[.*?\]|\s*\(.*?\)"
+
+names = pd.Series(["France*", "Tajikistan[a]", "Totals (91 entries)"])
+names.str.replace(pattern, "", regex=True)
+```
+
+- `[*‡†]`: a symbol like `*` or `‡`
+- `\[.*?\]`: a note in brackets, like `[a]`
+- `\s*\(.*?\)`: a note in parentheses, like `(91 entries)`
+- `|` between the pieces means "or"
+
+::: tip
+The `r` before the quotes keeps backslashes as written. In pandas, `.str.replace()` treats the pattern as plain text unless you add `regex=True`.
+:::
+
+::: tip
+**Use AI for this!** Regex is hard to write from scratch. Paste in a few messy names and ask for a pattern that cleans them. Then check: print the names before and after. Your Challenge asks for an AI statement at the end.
+:::
+
+## Clean the whole table
+
+::: demo
+**Demo 5** in Positron
+:::
+
+```{python}
+#| error: true
+medals_2024 = (
+    raw
+    .rename(columns=str.lower)                    # "Gold" -> "gold"
+    .rename(columns={"noc": "country"})
+    .assign(country=lambda d: d["country"].str.replace(pattern, "", regex=True))
+    .assign(country=lambda d: d["country"].str.strip())
+    .query('country != "Totals"')                 # drop the Totals row
+    .drop(columns="rank")
+)
+print(raw["NOC"].iloc[-1], len(medals_2024))      # the page's count vs. ours
+```
+
+- Does the count in the Totals label match `len()`? If not, find out why
+- `.query()` drops rows by condition, like `filter()`
+
+## Cleaning a scraped table: R | Python
+
+| Task | R | Python |
+|---|---|---|
+| Remove notes and symbols | `str_remove(x, "\\[.*?\\]")` | `x.str.replace(r"\[.*?\]", "", regex=True)` |
+| Trim spaces | `str_trim(x)` | `x.str.strip()` |
+| Commas to numbers | `parse_number(x)` | `pd.to_numeric(x.str.replace(",", ""))` |
+| Drop rows by condition | `filter(x != "Totals")` | `.query('x != "Totals"')` |
+| Rename a column | `rename(new = old)` | `.rename(columns={"old": "new"})` |
+| Fix a name | `case_match(x, "old" ~ "new", .default = x)` | `x.replace({"old": "new"})` |
+| Save a clean copy | `write_csv(df, "data/t.csv")` | `df.to_csv("data/t.csv", index=False)` |
+
+- `read_html()` already turns `1,044` into a number (its default is `thousands=","`)
+- Save the cleaned table to `data/`
+- Then your work doesn't depend on the web page staying the same
+
+## ⏸ Pause & predict: do the names match?
+
+::: demo
+**Demo 6** in Positron
+:::
+
+A small table I typed, like the second table you might type for the Challenge:
+
+```{python}
+hosts = pd.DataFrame({
+    "country": ["Australia", "Greece", "China", "United Kingdom",
+                "Brazil", "Japan", "France"],
+    "host_year": [2000, 2004, 2008, 2012, 2016, 2020, 2024],
+})
+```
+
+::: pause
+Left-join `hosts` to `medals_2024` on `country`. How many rows? Will every host find its medals?
+:::
+
+. . .
+
+```{python}
+#| error: true
+check = hosts.merge(medals_2024, on="country", how="left", indicator=True)
+check["_merge"].value_counts()
+```
+
+## Fix the name, then re-check
+
+```{python}
+#| error: true
+check.query('_merge == "left_only"')[["country", "host_year"]]
+```
+
+The scraped table says `Great Britain`. My table says `United Kingdom`.
+
+Pick the names you want to keep (here, my table's), and change the other table to match:
+
+```{python}
+#| error: true
+name_fixes = {"Great Britain": "United Kingdom"}   # scraped name -> my table's name
+
+medals_2024 = (
+    medals_2024
+    .assign(country=lambda d: d["country"].replace(name_fixes))
+)
+
+check = hosts.merge(medals_2024, on="country", how="left",
+                    indicator=True, validate="one_to_one")
+assert (check["_merge"] == "both").all()           # every host matched
+check[["country", "host_year", "total"]].sort_values("total", ascending=False)
+```
+
+- `.replace({...})` swaps whole values, like `case_match()` in R
+- Fix names in code, not by editing the file, so your fix is written down
+- `assert` stops loudly if any host is unmatched
+- `validate="one_to_one"` stops if a name appears twice
+
+::: tip
+AI can draft a `name_fixes` dictionary from your merge report. Check each fix yourself: is it really the same country?
+:::
+
+## Not every mismatch is a spelling problem
+
+For each name that didn't match, decide what kind it is:
+
+| Kind | Scraped name | My table | What to do |
+|---|---|---|---|
+| Spelling difference | `Great Britain` | `United Kingdom` | Fix it with a dictionary |
+| Not in the other table | `Norway` | (no row) | Leave it out and say so |
+| Not a country | `Refugee Olympic Team` | (no row) | Drop it and say so |
+| A judgment call | `Chinese Taipei` | `Taiwan` | Choose and write down why |
+
+A merge that runs isn't a merge that's right. Report what matched, what didn't, and what you did about it.
+
+## Is it OK to scrape this?
+
+::: question
+**Discuss with your neighbor (3 minutes).** For each, would you? What would you check first?
+
+1. A Wikipedia table of Olympic medals, for a class project
+2. Every public LinkedIn profile from our class, to study career paths
+3. Rate My Professors reviews of Villanova faculty
+4. Philadelphia's open-data portal, which offers a download button *and* an API
+:::
+
+. . .
+
+**Check:** Is there an API or download (use it!)? The **terms of service**? **`robots.txt`** (e.g., `wikipedia.org/robots.txt`)? Does it include **personal information** about people who never agreed to be studied? Am I sending so many requests that I'm a burden?
+
+## Legal ≠ ethical
+
+- **Public isn't the same as "fair game."** A profile is public so people can find *you*, not so it can be copied into a dataset.
+- **Terms of service** can forbid scraping even when the page is public.
+- **`robots.txt`** is a site's posted rules for bots. Not a law, but the polite norm.
+- **Personal information** (names + details) brings privacy obligations, even for "just a class project."
+
+Same question as our data ethics readings: *who is in this data, and did they agree to be in it?*
+
+# Provenance {.section-divider .middle}
+
+## Write down where your data came from
+
+Save your cleaned table, and put a short **provenance note** above any analysis that uses it:
+
+```{python}
+#| eval: false
+medals_2024.to_csv("data/medals_2024.csv", index=False)    # your cleaned copy
+```
+
+```markdown
+**Data source.** 2024 Summer Olympics medal table, Wikipedia
+(en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table), accessed 2026-12-01.
+**Method.** `pd.read_html()`; removed symbols and the Totals row; renamed
+"Great Britain" to "United Kingdom" to match my host table.
+Saved to data/medals_2024.csv.
+```
+
+. . .
+
+- **Source**: who, and the exact URL or API
+- **Date accessed**: web data changes
+- **Method**: how you got it (code, download, scrape), and every change you made
+
+The Week 2 question, *"where did this come from?"*, answered for the next person (including future you). The Data Challenge asks for exactly this.
+
+# Your turn: scrape, clean, and match {.section-divider .middle}
+
+# Wrap-up {.section-divider .middle}
+
+## R → Python cheat sheet (1 of 2)
+
+| R | Python |
+|---|---|
+| `read_csv(url)` | `pd.read_csv(url)` |
+| `read_excel(path, sheet = s)` | `pd.read_excel(path, sheet_name=s)` (`None` = all sheets → dict) |
+| `bind_rows(..., .id = "src")` | `pd.concat([df.assign(src=k) for k, df in d.items()])` |
+| `httr2::request(url) |> req_url_query(...)` | `requests.get(url, params={...}, timeout=10)` |
+| `resp_status(resp)` | `resp.status_code` / `resp.raise_for_status()` |
+| `jsonlite::fromJSON()` | `resp.json()` / `json.loads(text)` |
+| `tidyr::unnest()` | `pd.json_normalize(data, record_path=..., meta=...)` |
+
+## R → Python cheat sheet (2 of 2)
+
+| R | Python |
+|---|---|
+| `rvest::html_table()` | `pd.read_html(...)` → **list** of DataFrames |
+| `str_remove(x, "\\[.*?\\]")` | `x.str.replace(r"\[.*?\]", "", regex=True)` |
+| `case_match(x, "old" ~ "new", .default = x)` | `x.replace({"old": "new"})` |
+| `anti_join(x, y, by = "id")` | `x.merge(y, on="id", how="left", indicator=True)` |
+| `anti_join(x, y, by = "id")` | then `.query('_merge == "left_only"')` |
+| `DBI::dbGetQuery(con, sql)` | `duckdb.sql(sql).df()` |
+| `Sys.getenv("KEY")` | `os.environ["KEY"]` / `os.getenv("KEY")` |
+| `write_csv(df, path)` | `df.to_csv(path, index=False)` |
+
+## Today's gotchas
+
+1. A bad request often **isn't a Python error**. Check `status_code` or call `raise_for_status()`
+2. Always set `timeout=` so a dead server doesn't freeze your code
+3. `pd.DataFrame(whole_json)` can run and still be nonsense. Find the list of records first
+4. JSON has no dates: convert with `pd.to_datetime()`
+5. `pd.read_html()` returns a **list**, and some pages have several similar tables
+6. Scraped tables come with symbols and Totals rows
+   - Check the top **and** the bottom
+7. A merge that runs can still be wrong. Use `indicator=True` and `validate=`
+8. Cache downloads, and keep keys in environment variables, never in your `.qmd`
+9. Write a provenance note: source, date accessed, method
+
+## Five weeks of Python
+
+| Week | You learned... | ...which is the Python version of |
+|---|---|---|
+| 10 | lists, dicts, NumPy, functions | base R, Week 9 |
+| 11 | `.query()`, `.assign()`, chains | `filter()`, `mutate()`, `|>` |
+| 12 | `.groupby().agg()`, `.merge()`, `.melt()` | `summarize()`, joins, pivots |
+| 13 | plotnine, matplotlib | ggplot2 |
+| 14 | `requests`, JSON, `read_html`, `indicator=True` | `httr2`, `jsonlite`, `rvest`, `anti_join()` |
+
+::: question
+**Same thinking, new syntax.** You can now read (and write) both.
+:::
+
+## Where to learn more
+
+::: columns
+::: {.column width="50%"}
+**SQL**
+
+- **Feb workshop: hosted by Grad Stats Club - details TBA!**
+- [SQLBolt](https://sqlbolt.com): interactive lessons
+- [R4DS: Databases](https://r4ds.hadley.nz/databases)
+- [DuckDB docs](https://duckdb.org/docs)
+:::
+::: {.column width="50%"}
+**Web data and APIs**
+
+- [Python for Data Analysis](https://wesmckinney.com/book/), 3e: free
+- [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/): messier pages
+- [rvest](https://rvest.tidyverse.org): the R version
+- [`requests` docs](https://requests.readthedocs.io): everything the package can do
+- [Public APIs list](https://github.com/public-apis/public-apis): free APIs to practice with
+- The documentation page of any API you use (read the rate limits)
+:::
+:::
+
+::: notes
+Fill in the February workshop (name, date, sign-up link) before class. Beautiful Soup is for pages where `read_html()` can't find the table. R4DS 2e has a Databases chapter that teaches SQL through dplyr (`show_query()` shows the SQL behind a dplyr pipeline).
+:::
+
+## To do
+
+- **Python HW 04** due today (Tue 6:15pm)
+- **Python Data Challenge** due Tue, Dec 15, 6:15pm
+  - Tonight's Olympic steps are your template
