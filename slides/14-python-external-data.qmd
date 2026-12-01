@@ -962,6 +962,6 @@ Fill in the February workshop (name, date, sign-up link) before class. Beautiful
 
 ## To do
 
-- **Python HW 04** due today (Tue 6:15pm)
+- **Python HW 04** due next Tue Dec 8, 6:15pm
 - **Python Data Challenge** due Tue, Dec 15, 6:15pm
   - Tonight's Olympic steps are your template

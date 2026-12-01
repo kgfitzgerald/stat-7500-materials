@@ -438,12 +438,12 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 </section>
 <section id="pd.read_csv-takes-a-url-too" class="slide level2">
 <h2><code>pd.read_csv()</code> takes a URL, too</h2>
-<div id="0629f91e" class="cell" data-execution_count="2">
+<div id="c6bd39e6" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> (<span class="st">"https://raw.githubusercontent.com/allisonhorst/"</span></span>
 <span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a>       <span class="st">"palmerpenguins/main/inst/extdata/penguins.csv"</span>)</span>
 <span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a>penguins_web <span class="op">=</span> pd.read_csv(url)</span>
 <span id="cb2-4"><a href="" aria-hidden="true" tabindex="-1"></a>penguins_web.shape</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="29">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>(344, 8)</code></pre>
 </div>
 </div>
@@ -474,14 +474,14 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 <p><code>penguins_web</code> came from GitHub. <code>penguins</code> came from our <code>data/</code> folder (exported from R). Will they match exactly?</p>
 </div>
 <div class="fragment">
-<div id="5215ac9f" class="cell" data-execution_count="3">
+<div id="598bb941" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a>penguins <span class="op">=</span> pd.read_csv(<span class="st">"data/penguins.csv"</span>)</span>
 <span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(penguins.shape, penguins_web.shape)</span>
 <span id="cb4-3"><a href="" aria-hidden="true" tabindex="-1"></a>penguins.equals(penguins_web)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(344, 8) (344, 8)</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="30">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>True</code></pre>
 </div>
 </div>
@@ -500,7 +500,7 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 </section>
 <section id="remember-this-from-week-10" class="slide level2">
 <h2>Remember this from Week 10?</h2>
-<div id="6e784b53" class="cell" data-execution_count="4">
+<div id="26955bcb" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a>forecast <span class="op">=</span> {</span>
 <span id="cb7-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"city"</span>: <span class="st">"Philadelphia"</span>,</span>
 <span id="cb7-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"days"</span>: [</span>
@@ -509,7 +509,7 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 <span id="cb7-6"><a href="" aria-hidden="true" tabindex="-1"></a>    ],</span>
 <span id="cb7-7"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb7-8"><a href="" aria-hidden="true" tabindex="-1"></a>forecast[<span class="st">"days"</span>][<span class="dv">1</span>][<span class="st">"high"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="31">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>58</code></pre>
 </div>
 </div>
@@ -557,10 +557,10 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 </tr>
 </tbody>
 </table>
-<div id="c1d73cfc" class="cell" data-execution_count="5">
+<div id="ab99b934" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">'{"city": "Villanova", "temps": [48, 51], "snow": null}'</span></span>
 <span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>json.loads(text)          <span class="co"># "load string": JSON text -&gt; Python dict</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="32">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>{'city': 'Villanova', 'temps': [48, 51], 'snow': None}</code></pre>
 </div>
 </div>
@@ -570,14 +570,14 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 <div class="pause">
 <p>What does each line return?</p>
 </div>
-<div id="71998c4f" class="cell" data-execution_count="6">
+<div id="423eba10" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(forecast[<span class="st">"days"</span>])</span>
 <span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(forecast)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment">
-<div id="27dd6d0d" class="cell" data-execution_count="7">
+<div id="b3e4efdc" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(forecast[<span class="st">"days"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="33">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -618,9 +618,9 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 </div>
 </div>
 </div>
-<div id="94452d77" class="cell" data-execution_count="8">
+<div id="0ae25bbc" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(forecast)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="34">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -667,9 +667,9 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 <section id="pd.json_normalize-flatten-nested-json" class="slide level2">
 <h2><code>pd.json_normalize()</code>: flatten nested JSON</h2>
 <p>When the rows are buried inside the JSON, tell pandas where they are:</p>
-<div id="4032ce43" class="cell" data-execution_count="9">
+<div id="0456fc47" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a>pd.json_normalize(forecast, record_path<span class="op">=</span><span class="st">"days"</span>, meta<span class="op">=</span><span class="st">"city"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="35">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -741,7 +741,7 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 </div>
 <div class="fragment">
 <p>You can paste that into a browser and see the JSON! In Python, let <code>requests</code> build the <code>?...&amp;...</code> part from a dict:</p>
-<div id="85a2f29c" class="cell" data-execution_count="10">
+<div id="b5ea5000" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> {<span class="st">"latitude"</span>: <span class="fl">40.04</span>, <span class="st">"longitude"</span>: <span class="op">-</span><span class="fl">75.34</span>,</span>
 <span id="cb16-2"><a href="" aria-hidden="true" tabindex="-1"></a>          <span class="st">"daily"</span>: <span class="st">"temperature_2m_max"</span>}</span>
 <span id="cb16-3"><a href="" aria-hidden="true" tabindex="-1"></a>resp <span class="op">=</span> requests.get(<span class="st">"https://api.open-meteo.com/v1/forecast"</span>,</span>
@@ -774,7 +774,7 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 <div class="demo">
 <p><strong>Demo 1</strong> in Positron</p>
 </div>
-<div id="23021bc8" class="cell" data-execution_count="11">
+<div id="33718e2d" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-hidden="true" tabindex="-1"></a>FORECAST_URL <span class="op">=</span> <span class="st">"https://api.open-meteo.com/v1/forecast"</span>   <span class="co"># the base URL: where to ask</span></span>
 <span id="cb17-2"><a href="" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> {</span>
 <span id="cb17-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"latitude"</span>: <span class="fl">40.04</span>,</span>
@@ -786,7 +786,7 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 <span id="cb17-9"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb17-10"><a href="" aria-hidden="true" tabindex="-1"></a>resp <span class="op">=</span> requests.get(FORECAST_URL, params<span class="op">=</span>params, timeout<span class="op">=</span><span class="dv">10</span>)</span>
 <span id="cb17-11"><a href="" aria-hidden="true" tabindex="-1"></a>resp.status_code</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="36">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <pre><code>200</code></pre>
 </div>
 </div>
@@ -795,7 +795,7 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 <h2>What did we get back?</h2>
 <p><code>resp</code> is the server’s reply, like a package. Printing it only shows the label.</p>
 <p>The contents are inside, and you open each piece with a dot:</p>
-<div id="bf10ff8c" class="cell" data-execution_count="12">
+<div id="2ccc542c" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(resp)                <span class="co"># just the label: &lt;Response [200]&gt;</span></span>
 <span id="cb19-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(resp.status_code)    <span class="co"># inside: the status stamp (200 = OK)</span></span>
 <span id="cb19-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(resp.url)            <span class="co"># inside: the full address requests built from params</span></span>
@@ -804,13 +804,13 @@ Dr.&nbsp;Katie Fitzgerald, with Claude :)
 <pre><code>&lt;Response [200]&gt;
 200
 https://api.open-meteo.com/v1/forecast?latitude=40.04&amp;longitude=-75.34&amp;daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&amp;temperature_unit=fahrenheit&amp;precipitation_unit=inch&amp;timezone=America%2FNew_York
-{"latitude":40.052982,"longitude":-75.34364,"generationtime_ms":0.1354217529296875,"utc_offset_seconds":-18000,"timezone":"America/New_York","timezone</code></pre>
+{"latitude":40.052982,"longitude":-75.34364,"generationtime_ms":0.1423358917236328,"utc_offset_seconds":-18000,"timezone":"America/New_York","timezone</code></pre>
 </div>
 </div>
 <div class="fragment">
 <p><code>resp.json()</code> turns that text into a real Python dict (R: <code>jsonlite::fromJSON()</code>).</p>
 <p>Peel it open one layer at a time:</p>
-<div id="69dcf03c" class="cell" data-execution_count="13">
+<div id="45ad3e43" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> resp.json()              <span class="co"># JSON text -&gt; Python dict</span></span>
 <span id="cb21-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(data))</span>
 <span id="cb21-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data.keys())              <span class="co"># what's on the top shelf?</span></span>
@@ -872,7 +872,7 @@ precipitation_sum 7</code></pre>
 <section id="from-json-to-a-tidy-dataframe" class="slide level2">
 <h2>From JSON to a tidy DataFrame</h2>
 <p><code>data["daily"]</code> is a <strong>dict of equal-length lists</strong>, like Week 10’s <code>scores</code>.</p>
-<div id="d02adb5b" class="cell" data-execution_count="14">
+<div id="c8c7cc65" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="" aria-hidden="true" tabindex="-1"></a>vu_forecast <span class="op">=</span> (</span>
 <span id="cb23-2"><a href="" aria-hidden="true" tabindex="-1"></a>    pd.DataFrame(data[<span class="st">"daily"</span>])</span>
 <span id="cb23-3"><a href="" aria-hidden="true" tabindex="-1"></a>    .rename(columns<span class="op">=</span>{<span class="st">"temperature_2m_max"</span>: <span class="st">"high_f"</span>,</span>
@@ -882,7 +882,7 @@ precipitation_sum 7</code></pre>
 <span id="cb23-7"><a href="" aria-hidden="true" tabindex="-1"></a>    .drop(columns<span class="op">=</span><span class="st">"time"</span>)</span>
 <span id="cb23-8"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb23-9"><a href="" aria-hidden="true" tabindex="-1"></a>vu_forecast</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="39">
+<div class="cell-output cell-output-display" data-execution_count="12">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -975,7 +975,7 @@ precipitation_sum 7</code></pre>
 </div>
 <p>A request with a mistake still “works” in Python: the server answers 400 and your code carries on.</p>
 <p><code>resp.raise_for_status()</code> is a line <strong>you add</strong>. It does nothing if the request worked, and raises an error if it failed.</p>
-<div id="04e5f1cb" class="cell" data-execution_count="15">
+<div id="e8e68ab3" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_forecast(lat, lon, days<span class="op">=</span><span class="dv">7</span>):</span>
 <span id="cb24-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Daily highs/lows (°F) from Open-Meteo for one location."""</span></span>
 <span id="cb24-3"><a href="" aria-hidden="true" tabindex="-1"></a>    params <span class="op">=</span> {<span class="st">"latitude"</span>: lat, <span class="st">"longitude"</span>: lon,</span>
@@ -990,9 +990,9 @@ precipitation_sum 7</code></pre>
 <span id="cb24-12"><a href="" aria-hidden="true" tabindex="-1"></a>        .drop(columns<span class="op">=</span><span class="st">"time"</span>)</span>
 <span id="cb24-13"><a href="" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="2193aef8" class="cell" data-execution_count="16">
+<div id="a779643d" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="" aria-hidden="true" tabindex="-1"></a>get_forecast(<span class="fl">25.76</span>, <span class="op">-</span><span class="fl">80.19</span>, days<span class="op">=</span><span class="dv">3</span>)              <span class="co"># Miami (coordinates: right-click in Google Maps)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="41">
+<div class="cell-output cell-output-display" data-execution_count="14">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1045,7 +1045,7 @@ precipitation_sum 7</code></pre>
 </section>
 <section id="save-a-dataframe-as-a-csv" class="slide level2">
 <h2>Save a DataFrame as a CSV</h2>
-<div id="b51711b6" class="cell" data-execution_count="17">
+<div id="399f1fe0" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="" aria-hidden="true" tabindex="-1"></a>vu_forecast.to_csv(<span class="st">"data/vu_forecast.csv"</span>, index<span class="op">=</span><span class="va">False</span>)       <span class="co"># R: write_csv()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
@@ -1055,7 +1055,7 @@ precipitation_sum 7</code></pre>
 </ul>
 <div class="fragment">
 <p>Read it back later with <code>read_csv()</code>:</p>
-<div id="823912a9" class="cell" data-execution_count="18">
+<div id="7574a94a" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="" aria-hidden="true" tabindex="-1"></a>vu_forecast <span class="op">=</span> pd.read_csv(<span class="st">"data/vu_forecast.csv"</span>, parse_dates<span class="op">=</span>[<span class="st">"date"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>A CSV is just text, so dates come back as text unless you add <code>parse_dates=</code>.</p>
@@ -1072,7 +1072,7 @@ precipitation_sum 7</code></pre>
 <li>Set <code>timeout=</code>, and pause between calls in a loop: <code>time.sleep(1)</code></li>
 <li><strong>Cache</strong>: download once, save the file, then read the saved file</li>
 </ul>
-<div id="919533e5" class="cell" data-execution_count="19">
+<div id="5a211013" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="" aria-hidden="true" tabindex="-1"></a>cache <span class="op">=</span> <span class="st">"data/vu_forecast.csv"</span></span>
 <span id="cb28-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> os.path.exists(cache):                 <span class="co"># is the file already there?</span></span>
@@ -1111,10 +1111,10 @@ precipitation_sum 7</code></pre>
 <span id="cb29-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="at">Pitchers =</span> pitchers, <span class="at">Catchers =</span> catchers, ..., <span class="at">.id =</span> <span class="st">"position"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
 <p>In Python, <code>sheet_name=None</code> reads <strong>every</strong> sheet in one call:</p>
-<div id="0730df8b" class="cell" data-execution_count="20">
+<div id="f5b3a1de" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="" aria-hidden="true" tabindex="-1"></a>rosters <span class="op">=</span> pd.read_excel(<span class="st">"data/Phillies_2025.xlsx"</span>, sheet_name<span class="op">=</span><span class="va">None</span>)</span>
 <span id="cb30-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(rosters), <span class="bu">list</span>(rosters)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="42">
+<div class="cell-output cell-output-display" data-execution_count="15">
 <pre><code>(dict, ['Pitchers', 'Catchers', 'Outfielders', 'Infielders'])</code></pre>
 </div>
 </div>
@@ -1126,10 +1126,10 @@ precipitation_sum 7</code></pre>
 <div class="demo">
 <p><strong>Demo 3</strong> in Positron</p>
 </div>
-<div id="5439ef93" class="cell" data-execution_count="21">
+<div id="ca5d07e9" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="" aria-hidden="true" tabindex="-1"></a>rosters <span class="op">=</span> pd.read_excel(<span class="st">"data/Phillies_2025.xlsx"</span>, sheet_name<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="337f1666" class="cell" data-execution_count="22">
+<div id="d425b336" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="" aria-hidden="true" tabindex="-1"></a>roster <span class="op">=</span> pd.concat(</span>
 <span id="cb33-2"><a href="" aria-hidden="true" tabindex="-1"></a>    [df.assign(position<span class="op">=</span>sheet) <span class="cf">for</span> sheet, df <span class="kw">in</span> rosters.items()],</span>
 <span id="cb33-3"><a href="" aria-hidden="true" tabindex="-1"></a>    ignore_index<span class="op">=</span><span class="va">True</span>,</span>
@@ -1145,7 +1145,7 @@ Outfielders 6
 Infielders 5
 stacked: 28</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="44">
+<div class="cell-output cell-output-display" data-execution_count="17">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1294,7 +1294,7 @@ stacked: 28</code></pre>
 <div class="demo">
 <p><strong>Demo 4</strong> in Positron</p>
 </div>
-<div id="ee99fcf4" class="cell" data-execution_count="23">
+<div id="d17d8634" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> duckdb</span>
 <span id="cb35-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb35-3"><a href="" aria-hidden="true" tabindex="-1"></a>duckdb.sql(<span class="st">"""</span></span>
@@ -1303,7 +1303,7 @@ stacked: 28</code></pre>
 <span id="cb35-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">    GROUP BY hotel</span></span>
 <span id="cb35-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">    ORDER BY mean_adr DESC</span></span>
 <span id="cb35-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>).df()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="45">
+<div class="cell-output cell-output-display" data-execution_count="18">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1364,14 +1364,14 @@ stacked: 28</code></pre>
 <p><code>pd.read_html()</code> reads the HTML tables on a web page. What kind of object do you think it returns?</p>
 </div>
 <div class="fragment">
-<div id="f7456843" class="cell" data-execution_count="24">
+<div id="ad0bd546" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table"</span></span>
 <span id="cb36-2"><a href="" aria-hidden="true" tabindex="-1"></a>headers <span class="op">=</span> {<span class="st">"User-Agent"</span>: <span class="st">"STAT7500-class-demo/1.0 (Villanova University course)"</span>}</span>
 <span id="cb36-3"><a href="" aria-hidden="true" tabindex="-1"></a>page <span class="op">=</span> requests.get(url, headers<span class="op">=</span>headers, timeout<span class="op">=</span><span class="dv">10</span>)</span>
 <span id="cb36-4"><a href="" aria-hidden="true" tabindex="-1"></a>page.raise_for_status()</span>
 <span id="cb36-5"><a href="" aria-hidden="true" tabindex="-1"></a>tables <span class="op">=</span> pd.read_html(io.StringIO(page.text), match<span class="op">=</span><span class="st">"Gold"</span>)</span>
 <span id="cb36-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(tables), <span class="bu">len</span>(tables)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="46">
+<div class="cell-output cell-output-display" data-execution_count="19">
 <pre><code>(list, 2)</code></pre>
 </div>
 </div>
@@ -1382,10 +1382,10 @@ stacked: 28</code></pre>
 </section>
 <section id="look-at-the-top-and-the-bottom" class="slide level2">
 <h2>Look at the top and the bottom</h2>
-<div id="efc2210d" class="cell" data-execution_count="25">
+<div id="b886a025" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> tables[<span class="dv">1</span>]                <span class="co"># the medal table is the second one</span></span>
 <span id="cb38-2"><a href="" aria-hidden="true" tabindex="-1"></a>raw.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="47">
+<div class="cell-output cell-output-display" data-execution_count="20">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1447,9 +1447,9 @@ stacked: 28</code></pre>
 </div>
 </div>
 </div>
-<div id="2ee33f42" class="cell" data-execution_count="26">
+<div id="72a8f842" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="" aria-hidden="true" tabindex="-1"></a>raw.tail(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="48">
+<div class="cell-output cell-output-display" data-execution_count="21">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1527,7 +1527,7 @@ stacked: 28</code></pre>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><strong>Python</strong></p>
-<div id="a5d56649" class="cell" data-execution_count="27">
+<div id="a8d097db" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="" aria-hidden="true" tabindex="-1"></a>tables <span class="op">=</span> pd.read_html(</span>
 <span id="cb40-2"><a href="" aria-hidden="true" tabindex="-1"></a>    io.StringIO(page.text),</span>
 <span id="cb40-3"><a href="" aria-hidden="true" tabindex="-1"></a>    match<span class="op">=</span><span class="st">"Gold"</span>)</span>
@@ -1558,12 +1558,12 @@ stacked: 28</code></pre>
 <section id="clean-the-names-one-regex" class="slide level2">
 <h2>Clean the names: one regex</h2>
 <p>Same job as <code>str_remove()</code> in Week 8. Test the pattern on a few names first:</p>
-<div id="ecbd070a" class="cell" data-execution_count="28">
+<div id="c2cdb569" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="" aria-hidden="true" tabindex="-1"></a>pattern <span class="op">=</span> <span class="vs">r"</span><span class="pp">[*‡†]</span><span class="cf">|</span><span class="ch">\[</span><span class="dv">.</span><span class="op">*?</span><span class="ch">\]</span><span class="cf">|</span><span class="dv">\s</span><span class="op">*</span><span class="ch">\(</span><span class="dv">.</span><span class="op">*?</span><span class="ch">\)</span><span class="vs">"</span></span>
 <span id="cb42-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb42-3"><a href="" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> pd.Series([<span class="st">"France*"</span>, <span class="st">"Tajikistan[a]"</span>, <span class="st">"Totals (91 entries)"</span>])</span>
 <span id="cb42-4"><a href="" aria-hidden="true" tabindex="-1"></a>names.<span class="bu">str</span>.replace(pattern, <span class="st">""</span>, regex<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="49">
+<div class="cell-output cell-output-display" data-execution_count="22">
 <pre><code>0        France
 1    Tajikistan
 2        Totals
@@ -1588,7 +1588,7 @@ dtype: str</code></pre>
 <div class="demo">
 <p><strong>Demo 5</strong> in Positron</p>
 </div>
-<div id="b1e75bd2" class="cell" data-execution_count="29">
+<div id="a735a0c3" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="" aria-hidden="true" tabindex="-1"></a>medals_2024 <span class="op">=</span> (</span>
 <span id="cb44-2"><a href="" aria-hidden="true" tabindex="-1"></a>    raw</span>
 <span id="cb44-3"><a href="" aria-hidden="true" tabindex="-1"></a>    .rename(columns<span class="op">=</span><span class="bu">str</span>.lower)                    <span class="co"># "Gold" -&gt; "gold"</span></span>
@@ -1673,7 +1673,7 @@ dtype: str</code></pre>
 <p><strong>Demo 6</strong> in Positron</p>
 </div>
 <p>A small table I typed, like the second table you might type for the Challenge:</p>
-<div id="f7ddd48c" class="cell" data-execution_count="30">
+<div id="862abd21" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="" aria-hidden="true" tabindex="-1"></a>hosts <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb46-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"country"</span>: [<span class="st">"Australia"</span>, <span class="st">"Greece"</span>, <span class="st">"China"</span>, <span class="st">"United Kingdom"</span>,</span>
 <span id="cb46-3"><a href="" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Brazil"</span>, <span class="st">"Japan"</span>, <span class="st">"France"</span>],</span>
@@ -1684,10 +1684,10 @@ dtype: str</code></pre>
 <p>Left-join <code>hosts</code> to <code>medals_2024</code> on <code>country</code>. How many rows? Will every host find its medals?</p>
 </div>
 <div class="fragment">
-<div id="8a1edf90" class="cell" data-execution_count="31">
+<div id="f1b243c1" class="cell" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="" aria-hidden="true" tabindex="-1"></a>check <span class="op">=</span> hosts.merge(medals_2024, on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"left"</span>, indicator<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb47-2"><a href="" aria-hidden="true" tabindex="-1"></a>check[<span class="st">"_merge"</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="52">
+<div class="cell-output cell-output-display" data-execution_count="25">
 <pre><code>_merge
 both          6
 left_only     1
@@ -1699,9 +1699,9 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="fix-the-name-then-re-check" class="slide level2">
 <h2>Fix the name, then re-check</h2>
-<div id="043b17dc" class="cell" data-execution_count="32">
+<div id="11a8098b" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="" aria-hidden="true" tabindex="-1"></a>check.query(<span class="st">'_merge == "left_only"'</span>)[[<span class="st">"country"</span>, <span class="st">"host_year"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="53">
+<div class="cell-output cell-output-display" data-execution_count="26">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1739,7 +1739,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>The scraped table says <code>Great Britain</code>. My table says <code>United Kingdom</code>.</p>
 <p>Pick the names you want to keep (here, my table’s), and change the other table to match:</p>
-<div id="3eb1421f" class="cell" data-execution_count="33">
+<div id="f1e84062" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="" aria-hidden="true" tabindex="-1"></a>name_fixes <span class="op">=</span> {<span class="st">"Great Britain"</span>: <span class="st">"United Kingdom"</span>}   <span class="co"># scraped name -&gt; my table's name</span></span>
 <span id="cb50-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb50-3"><a href="" aria-hidden="true" tabindex="-1"></a>medals_2024 <span class="op">=</span> (</span>
@@ -1751,7 +1751,7 @@ Name: count, dtype: int64</code></pre>
 <span id="cb50-9"><a href="" aria-hidden="true" tabindex="-1"></a>                    indicator<span class="op">=</span><span class="va">True</span>, validate<span class="op">=</span><span class="st">"one_to_one"</span>)</span>
 <span id="cb50-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (check[<span class="st">"_merge"</span>] <span class="op">==</span> <span class="st">"both"</span>).<span class="bu">all</span>()           <span class="co"># every host matched</span></span>
 <span id="cb50-11"><a href="" aria-hidden="true" tabindex="-1"></a>check[[<span class="st">"country"</span>, <span class="st">"host_year"</span>, <span class="st">"total"</span>]].sort_values(<span class="st">"total"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="54">
+<div class="cell-output cell-output-display" data-execution_count="27">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1915,7 +1915,7 @@ Name: count, dtype: int64</code></pre>
 <section id="write-down-where-your-data-came-from" class="slide level2">
 <h2>Write down where your data came from</h2>
 <p>Save your cleaned table, and put a short <strong>provenance note</strong> above any analysis that uses it:</p>
-<div id="25fd9be7" class="cell" data-execution_count="34">
+<div id="3974e917" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="" aria-hidden="true" tabindex="-1"></a>medals_2024.to_csv(<span class="st">"data/medals_2024.csv"</span>, index<span class="op">=</span><span class="va">False</span>)    <span class="co"># your cleaned copy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb52-1"><a href="" aria-hidden="true" tabindex="-1"></a>**Data source.** 2024 Summer Olympics medal table, Wikipedia</span>
@@ -2139,7 +2139,7 @@ Name: count, dtype: int64</code></pre>
 <section id="to-do" class="slide level2">
 <h2>To do</h2>
 <ul>
-<li><strong>Python HW 04</strong> due today (Tue 6:15pm)</li>
+<li><strong>Python HW 04</strong> due next Tue Dec 8, 6:15pm</li>
 <li><strong>Python Data Challenge</strong> due Tue, Dec 15, 6:15pm
 <ul>
 <li>Tonight’s Olympic steps are your template</li>
